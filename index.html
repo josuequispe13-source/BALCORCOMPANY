@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALCOR | Hielo Purificado 1.5 KG</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            balcor: {
+              navy: '#0F4C81',
+              deep: '#0A3154',
+              blue: '#1565C0',
+              cyan: '#00B4D8',
+              ice: '#CAF0F8',
+              frost: '#E8F7FC'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== ESTILOS BASE Y ESTABILIDAD DE SCROLL ===== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #E8F7FC 0%, #F4FBFE 45%, #E0F4FB 100%);
+      color: #0A3154;
+      overflow-x: clip;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 36px rgba(15, 76, 129, 0.08);
+    }
+
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    /* ===== ANIMACIONES AVANZADAS DE LA BOLSA BALCOR ===== */
+    .bag-stage {
+      perspective: 1100px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    @keyframes bagFloat3D {
+      0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(-4deg) rotateZ(-1.2deg); }
+      25% { transform: translateY(-9px) rotateX(3deg) rotateY(4deg) rotateZ(0.8deg); }
+      50% { transform: translateY(-14px) rotateX(-2deg) rotateY(5deg) rotateZ(1.4deg); }
+      75% { transform: translateY(-6px) rotateX(-3deg) rotateY(-3deg) rotateZ(-0.6deg); }
+    }
+
+    .bag-float-3d {
+      transform-style: preserve-3d;
+      animation: bagFloat3D 5.5s ease-in-out infinite;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+    }
+
+    .bag-stage:hover .bag-float-3d {
+      filter: drop-shadow(0 24px 34px rgba(0, 180, 216, 0.35));
+    }
+
+    @keyframes frostyShake {
+      0% { transform: scale(1) rotateZ(0deg); }
+      20% { transform: scale(1.06) rotateZ(-3deg); }
+      40% { transform: scale(1.08) rotateZ(3deg); }
+      60% { transform: scale(1.05) rotateZ(-2deg); }
+      80% { transform: scale(1.02) rotateZ(1.2deg); }
+      100% { transform: scale(1) rotateZ(0deg); }
+    }
+
+    .bag-shake {
+      animation: frostyShake 0.55s ease-in-out !important;
+    }
+
+    /* Shimmer diagonal helado */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+      18% { opacity: 0.72; }
+      45% { transform: translateX(240%) skewX(-24deg); opacity: 0; }
+      100% { transform: translateX(240%) skewX(-24deg); opacity: 0; }
+    }
+
+    .bag-shimmer {
+      position: absolute;
+      inset: 14% 11% 6% 11%;
+      overflow: hidden;
+      pointer-events: none;
+      border-radius: 38% 38% 42% 42% / 26% 26% 14% 14%;
+      z-index: 15;
+    }
+
+    .bag-shimmer::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 48%;
+      height: 140%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(202,240,248,0) 100%);
+      animation: shimmerSweep 4.2s ease-in-out infinite;
+    }
+
+    /* Neblina fría ascendente */
+    @keyframes mistRise {
+      0% { transform: translateY(14px) scale(0.85); opacity: 0; }
+      35% { opacity: 0.55; }
+      100% { transform: translateY(-42px) scale(1.3); opacity: 0; }
+    }
+
+    .cold-mist {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255,255,255,0.88) 0%, rgba(202,240,248,0.45) 45%, rgba(202,240,248,0) 72%);
+      filter: blur(8px);
+      pointer-events: none;
+      animation: mistRise ease-in-out infinite;
+      z-index: 2;
+    }
+
+    /* Destellos de hielo */
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0.2; }
+      50% { transform: scale(1.15) rotate(45deg); opacity: 1; }
+    }
+
+    .ice-sparkle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 18;
+      animation: twinkle ease-in-out infinite;
+      filter: drop-shadow(0 0 6px rgba(0, 180, 216, 0.7));
+    }
+
+    /* Copos orbitando */
+    @keyframes orbitDrift {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); opacity: 0.8; }
+      33% { transform: translate(8px, -12px) rotate(60deg); opacity: 1; }
+      66% { transform: translate(-6px, -20px) rotate(130deg); opacity: 0.65; }
+    }
+
+    .orbit-flake {
+      position: absolute;
+      pointer-events: none;
+      z-index: 18;
+      animation: orbitDrift ease-in-out infinite;
+    }
+
+    /* Respiración sutil en oso y gatito */
+    @keyframes cuteBreath {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-2.2px) scaleY(1.022); }
+    }
+
+    .mascot-breath {
+      transform-origin: 160px 210px;
+      animation: cuteBreath 3.2s ease-in-out infinite;
+    }
+
+    /* Pulso de cubos de hielo */
+    @keyframes cubePulse {
+      0%, 100% { opacity: 0.68; }
+      50% { opacity: 1; }
+    }
+
+    .ice-cube-glow {
+      animation: cubePulse 2.8s ease-in-out infinite;
+    }
+
+    /* Etiquetas flotantes animadas */
+    @keyframes badgePulse {
+      0%, 100% { transform: translateY(0px) rotate(6deg) scale(1); }
+      50% { transform: translateY(-5px) rotate(8deg) scale(1.06); }
+    }
+
+    @keyframes pricePulse {
+      0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); box-shadow: 0 10px 22px rgba(15,76,129,0.16); }
+      50% { transform: translateY(-4px) rotate(-4deg) scale(1.07); box-shadow: 0 14px 28px rgba(0,180,216,0.36); }
+    }
+
+    .badge-float-right { animation: badgePulse 3.4s ease-in-out infinite; pointer-events: none; }
+    .badge-float-left { animation: pricePulse 3s ease-in-out infinite; pointer-events: none; }
+
+    /* Explosión de copos al hacer clic */
+    @keyframes burstParticle {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot)); opacity: 0; }
+    }
+
+    .burst-flake {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      z-index: 30;
+      animation: burstParticle 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Lluvia de copos al confirmar pedido */
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    .snow-confetti {
+      position: fixed;
+      top: 0;
+      pointer-events: none;
+      z-index: 100;
+      animation: confettiFall linear forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================== ENCABEZADO (SIN PREMIUM ICE, SIN TABS) ===================== -->
+  <header class="sticky top-0 z-40 glass border-b border-white/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo BALCOR con Oso Polar SVG a la izquierda -->
+      <a href="#inicio" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-balcor-ice to-white border border-balcor-cyan/30 shadow-md flex items-center justify-center transition-transform group-hover:scale-105">
+          <!-- Tierno Oso Polar SVG -->
+          <svg viewBox="0 0 64 64" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" aria-label="Oso polar Balcor">
+            <circle cx="17" cy="19" r="7.5" fill="#F8FAFC" stroke="#0F4C81" stroke-width="2.5"/>
+            <circle cx="17" cy="19" r="3.5" fill="#E2E8F0"/>
+            <circle cx="47" cy="19" r="7.5" fill="#F8FAFC" stroke="#0F4C81" stroke-width="2.5"/>
+            <circle cx="47" cy="19" r="3.5" fill="#E2E8F0"/>
+            <ellipse cx="32" cy="35" rx="22" ry="19" fill="#FFFFFF" stroke="#0F4C81" stroke-width="2.5"/>
+            <!-- Mejillas -->
+            <ellipse cx="19" cy="37" rx="4" ry="2.2" fill="#BAE6FD" opacity="0.9"/>
+            <ellipse cx="45" cy="37" rx="4" ry="2.2" fill="#BAE6FD" opacity="0.9"/>
+            <!-- Ojos -->
+            <circle cx="24" cy="31" r="2.6" fill="#0F4C81"/>
+            <circle cx="23.2" cy="30.2" r="0.8" fill="#FFFFFF"/>
+            <circle cx="40" cy="31" r="2.6" fill="#0F4C81"/>
+            <circle cx="39.2" cy="30.2" r="0.8" fill="#FFFFFF"/>
+            <!-- Hocico -->
+            <ellipse cx="32" cy="39" rx="7.5" ry="5.5" fill="#E8F7FC"/>
+            <ellipse cx="32" cy="36.5" rx="3.8" ry="2.6" fill="#0F4C81"/>
+            <path d="M28.5 41.2 Q32 43.8 35.5 41.2" fill="none" stroke="#0F4C81" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="text-2xl sm:text-3xl font-black tracking-tight text-balcor-navy">BALCOR</span>
+      </a>
+
+      <!-- Botón de Carrito con Contador Dinámico -->
+      <button
+        id="open-cart-btn"
+        type="button"
+        class="relative flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-2xl bg-balcor-navy hover:bg-balcor-deep text-white font-bold shadow-lg shadow-balcor-navy/25 transition-all active:scale-95"
+        aria-label="Abrir carrito de compras"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9m-10 0a1 1 0 100 2 1 1 0 000-2zm8 0a1 1 0 100 2 1 1 0 000-2z"/>
+        </svg>
+        <span class="hidden sm:inline">Carrito</span>
+        <span
+          id="cart-count-badge"
+          class="min-w-[24px] h-6 px-1.5 rounded-full bg-balcor-cyan text-white text-xs font-extrabold flex items-center justify-center shadow"
+        >0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio" class="flex-1">
+    <!-- ===================== HERO PRINCIPAL CON BOLSA ANIMADA ===================== -->
+    <section class="relative overflow-x-clip py-10 sm:py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Columna Izquierda: Mensaje de Venta -->
+          <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-balcor-deep leading-tight tracking-tight">
+              Frío que dura,
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-balcor-navy via-balcor-blue to-balcor-cyan">
+                sabor que no se apaga.
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0">
+              Cubos resistentes, purificados y cristalinos listos para tus reuniones, fiestas y negocios. Pide fácil por la web y recibe en minutos con <strong class="text-balcor-navy">Delivery Gratis</strong> desde S/ 35.00.
+            </p>
+
+            <!-- Botones de acción -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+              <a
+                href="#catalogo"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-balcor-navy to-balcor-blue hover:from-balcor-deep hover:to-balcor-navy text-white font-bold shadow-xl shadow-balcor-navy/25 transition-all active:scale-95 text-center"
+              >
+                Ver Catálogo — S/ 7.00
+              </a>
+              <a
+                href="#calculadora"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-balcor-frost text-balcor-navy font-bold border border-balcor-cyan/40 shadow-sm transition-all active:scale-95 text-center"
+              >
+                Calculadora para Eventos 🧮
+              </a>
+            </div>
+
+            <!-- Beneficios rápidos -->
+            <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto lg:mx-0 pt-3">
+              <div class="glass rounded-2xl p-3 text-center">
+                <p class="text-sm sm:text-base font-extrabold text-balcor-navy">Resistente</p>
+                <p class="text-[11px] sm:text-xs text-slate-500">Se derrite lento</p>
+              </div>
+              <div class="glass rounded-2xl p-3 text-center">
+                <p class="text-sm sm:text-base font-extrabold text-balcor-navy">Purificado</p>
+                <p class="text-[11px] sm:text-xs text-slate-500">Agua tratada</p>
+              </div>
+              <div class="glass rounded-2xl p-3 text-center">
+                <p class="text-sm sm:text-base font-extrabold text-balcor-navy">Cristalino</p>
+                <p class="text-[11px] sm:text-xs text-slate-500">100% transparente</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Bolsa SVG BALCOR 1.5 KG con Animaciones Avanzadas -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div id="balcor-bag-stage" class="bag-stage relative w-64 sm:w-72 md:w-80 mx-auto" title="¡Toca la bolsa para un toque de frescura!">
+              <!-- Neblina / Vapor frío (pointer-events: none) -->
+              <div class="cold-mist w-28 h-20 -bottom-2 -left-4" style="animation-duration: 3.8s; animation-delay: 0s;"></div>
+              <div class="cold-mist w-36 h-24 -bottom-4 left-16" style="animation-duration: 4.5s; animation-delay: 1.1s;"></div>
+              <div class="cold-mist w-28 h-20 -bottom-1 -right-4" style="animation-duration: 3.5s; animation-delay: 0.6s;"></div>
+
+              <!-- Destellos de hielo -->
+              <svg class="ice-sparkle w-6 h-6 text-white -top-3 left-8" style="animation-duration: 2.2s;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>
+              </svg>
+              <svg class="ice-sparkle w-5 h-5 text-balcor-cyan top-20 -right-4" style="animation-duration: 2.8s; animation-delay: 0.7s;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>
+              </svg>
+              <svg class="ice-sparkle w-4 h-4 text-white bottom-24 -left-3" style="animation-duration: 2s; animation-delay: 1.2s;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>
+              </svg>
+
+              <!-- Copos orbitando -->
+              <span class="orbit-flake text-lg -left-4 top-16" style="animation-duration: 4.2s;">❄️</span>
+              <span class="orbit-flake text-sm -right-3 bottom-24" style="animation-duration: 3.6s; animation-delay: 0.9s;">❄️</span>
+              <span class="orbit-flake text-base left-6 -bottom-3" style="animation-duration: 4.8s; animation-delay: 0.4s;">🧊</span>
+
+              <!-- Contenedor 3D interactivo -->
+              <div id="balcor-bag-3d" class="bag-float-3d relative">
+                <!-- Etiquetas flotantes -->
+                <div class="badge-float-right absolute -top-2 -right-2 z-20 px-3.5 py-1.5 rounded-full bg-balcor-cyan text-white font-extrabold text-sm shadow-lg border-2 border-white">
+                  1.5 KG ⭐
+                </div>
+                <div class="badge-float-left absolute bottom-6 -left-3 z-20 px-3.5 py-1.5 rounded-full bg-white text-balcor-navy font-black text-sm border-2 border-balcor-ice">
+                  S/ 7.00
+                </div>
+
+                <!-- Shimmer diagonal -->
+                <div class="bag-shimmer"></div>
+
+                <!-- SVG Bolsa Cristalina + Oso Polar y Gatito -->
+                <svg viewBox="0 0 320 390" class="w-full h-auto drop-shadow-2xl relative z-10" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bolsa de hielo BALCOR 1.5 KG">
+                  <defs>
+                    <linearGradient id="bagBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+                      <stop offset="50%" stop-color="#E0F2FE" stop-opacity="0.82"/>
+                      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.90"/>
+                    </linearGradient>
+                    <linearGradient id="iceCubeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.65"/>
+                    </linearGradient>
+                    <linearGradient id="cordGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#1D4ED8"/>
+                      <stop offset="100%" stop-color="#0284C7"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Moño superior de la bolsa -->
+                  <path d="M126 78 L100 32 Q132 18 160 36 Q188 18 220 32 L194 78 Z" fill="url(#bagBodyGrad)" stroke="#93C5FD" stroke-width="2"/>
+                  <path d="M140 78 L130 34 M160 76 L160 36 M180 78 L190 34" stroke="#FFFFFF" stroke-width="2.5" opacity="0.7"/>
+
+                  <!-- Cuerpo principal de la bolsa -->
+                  <path d="M124 80 C76 112 42 188 46 312 C48 342 64 358 92 360 L228 360 C256 358 272 342 274 312 C278 188 244 112 196 80 Z"
+                        fill="url(#bagBodyGrad)" stroke="#7DD3FC" stroke-width="2.5"/>
+
+                  <!-- Hielos en el fondo con pulso suave -->
+                  <g opacity="0.88">
+                    <rect class="ice-cube-glow" style="animation-delay:0s" x="58" y="302" width="40" height="36" rx="8" fill="url(#iceCubeGrad)" transform="rotate(-12 78 320)"/>
+                    <rect class="ice-cube-glow" style="animation-delay:0.5s" x="98" y="308" width="44" height="38" rx="9" fill="url(#iceCubeGrad)" transform="rotate(7 120 327)"/>
+                    <rect class="ice-cube-glow" style="animation-delay:1s" x="146" y="304" width="44" height="40" rx="9" fill="url(#iceCubeGrad)" transform="rotate(-6 168 324)"/>
+                    <rect class="ice-cube-glow" style="animation-delay:1.4s" x="192" y="306" width="42" height="38" rx="8" fill="url(#iceCubeGrad)" transform="rotate(13 213 325)"/>
+                    <rect class="ice-cube-glow" style="animation-delay:0.8s" x="232" y="298" width="32" height="34" rx="8" fill="url(#iceCubeGrad)" transform="rotate(-8 248 315)"/>
+                    <rect class="ice-cube-glow" style="animation-delay:1.2s" x="68" y="256" width="34" height="34" rx="7" fill="url(#iceCubeGrad)" transform="rotate(15 85 273)" opacity="0.62"/>
+                    <rect class="ice-cube-glow" style="animation-delay:0.3s" x="218" y="254" width="34" height="34" rx="7" fill="url(#iceCubeGrad)" transform="rotate(-15 235 271)" opacity="0.62"/>
+                  </g>
+
+                  <!-- Cordón azul atado -->
+                  <rect x="118" y="75" width="84" height="10" rx="5" fill="url(#cordGrad)"/>
+                  <path d="M196 80 Q242 74 268 118" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M196 82 Q232 90 256 126" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+
+                  <!-- Ilustración Tierna: Témpano + Oso Polar y Gatito abrazados -->
+                  <g class="mascot-breath">
+                    <!-- Agua -->
+                    <ellipse cx="160" cy="212" rx="84" ry="20" fill="#7DD3FC" opacity="0.45"/>
+                    <!-- Témpano -->
+                    <polygon points="94,205 118,186 204,186 226,205 202,218 118,218" fill="#E0F2FE" stroke="#38BDF8" stroke-width="2"/>
+                    <polygon points="118,218 202,218 192,226 128,226" fill="#7DD3FC"/>
+
+                    <!-- Oso Polar (cuerpo y cabeza) -->
+                    <circle cx="152" cy="126" r="8" fill="#FFFBEB" stroke="#92400E" stroke-width="1.5"/>
+                    <circle cx="188" cy="126" r="8" fill="#FFFBEB" stroke="#92400E" stroke-width="1.5"/>
+                    <ellipse cx="170" cy="176" rx="34" ry="30" fill="#FFFBEB" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <ellipse cx="170" cy="144" rx="26" ry="21" fill="#FFFBEB" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <!-- Cara oso -->
+                    <path d="M158 140 Q161 136 164 140" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M176 140 Q179 136 182 140" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="170" cy="146" rx="5.5" ry="4" fill="#1E293B"/>
+                    <path d="M165 152 Q170 156 175 152" fill="none" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+                    <!-- Patas oso -->
+                    <ellipse cx="152" cy="199" rx="11" ry="9" fill="#FFFBEB" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <circle cx="152" cy="200" r="4.5" fill="#92400E" opacity="0.55"/>
+                    <ellipse cx="186" cy="199" rx="11" ry="9" fill="#FFFBEB" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <circle cx="186" cy="200" r="4.5" fill="#92400E" opacity="0.55"/>
+
+                    <!-- Gatito abrazado al oso -->
+                    <g transform="translate(122, 134)">
+                      <polygon points="10,16 14,2 22,12" fill="#D6D3D1" stroke="#78716C" stroke-width="1.3"/>
+                      <polygon points="28,12 36,2 40,16" fill="#D6D3D1" stroke="#78716C" stroke-width="1.3"/>
+                      <ellipse cx="25" cy="40" rx="15" ry="18" fill="#E7E5E4" stroke="#78716C" stroke-width="1.3"/>
+                      <ellipse cx="25" cy="22" rx="16" ry="13" fill="#E7E5E4" stroke="#78716C" stroke-width="1.3"/>
+                      <!-- Rayitas gato -->
+                      <path d="M22 10 L25 15 L28 10" fill="none" stroke="#78716C" stroke-width="1.4"/>
+                      <!-- Cara feliz gato -->
+                      <path d="M16 21 Q19 18 22 21" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/>
+                      <path d="M28 21 Q31 18 34 21" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/>
+                      <circle cx="25" cy="25" r="2" fill="#F43F5E"/>
+                      <path d="M22 27.5 Q25 30 28 27.5" fill="none" stroke="#1E293B" stroke-width="1.4" stroke-linecap="round"/>
+                    </g>
+                    <!-- Brazo del oso abrazando -->
+                    <path d="M196 168 Q174 176 154 170" fill="none" stroke="#FFFBEB" stroke-width="14" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Textos del empaque -->
+                  <text x="160" y="256" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="38" fill="#0F4C81" letter-spacing="1">BALCOR</text>
+                  <text x="160" y="275" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="11.2" fill="#0F172A">Frío que dura, sabor que no se apaga</text>
+                  <text x="160" y="294" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="10.2" fill="#1565C0" letter-spacing="0.8">RESISTENTE • PURIFICADO • CRISTALINO</text>
+                  <text x="160" y="328" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="24" fill="#0F4C81">1.5 KG</text>
+
+                  <!-- Brillos de plástico -->
+                  <path d="M78 135 Q58 205 62 275" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.48"/>
+                  <path d="M244 145 Q260 195 256 245" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.38"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CATÁLOGO DE PRODUCTOS ===================== -->
+    <section id="catalogo" class="py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-black text-balcor-deep">Catálogo BALCOR</h2>
+            <p class="text-slate-600 mt-1">Elige tu bolsa individual o ahorra con nuestros packs promocionales.</p>
+          </div>
+
+          <!-- Filtros de categoría -->
+          <div id="filter-bar" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="todos" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-balcor-navy text-white shadow transition">Todos</button>
+            <button type="button" data-filter="individual" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-balcor-navy hover:bg-balcor-frost border border-balcor-cyan/30 transition">Individual</button>
+            <button type="button" data-filter="packs" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-balcor-navy hover:bg-balcor-frost border border-balcor-cyan/30 transition">Packs</button>
+            <button type="button" data-filter="negocios" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-balcor-navy hover:bg-balcor-frost border border-balcor-cyan/30 transition">Negocios</button>
+          </div>
+        </div>
+
+        <!-- Grid de productos -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CALCULADORA DE HIELO PARA EVENTOS ===================== -->
+    <section id="calculadora" class="py-12 sm:py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass rounded-3xl p-6 sm:p-10">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-balcor-ice text-balcor-navy font-bold text-xs uppercase tracking-wider mb-3">
+              Herramienta para fiestas
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-balcor-deep">Calculadora de Hielo BALCOR</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-2">
+              Dinos cuántas personas asistirán y te recomendamos la cantidad exacta de bolsas de 1.5 KG para que nunca falte el frío.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+            <div>
+              <label for="calc-guests" class="block text-sm font-bold text-balcor-navy mb-2">
+                Número de personas
+              </label>
+              <input
+                id="calc-guests"
+                type="number"
+                min="1"
+                max="500"
+                value="15"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 focus:border-balcor-cyan focus:ring-2 focus:ring-balcor-cyan/30 outline-none font-bold text-balcor-deep"
+              />
+            </div>
+
+            <div>
+              <label for="calc-event" class="block text-sm font-bold text-balcor-navy mb-2">
+                Tipo de evento / duración
+              </label>
+              <select
+                id="calc-event"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 focus:border-balcor-cyan focus:ring-2 focus:ring-balcor-cyan/30 outline-none font-semibold text-balcor-deep"
+              >
+                <option value="0.25">Reunión corta (2 - 3 hrs)</option>
+                <option value="0.4" selected>Fiesta / Parrilla (4 - 6 hrs)</option>
+                <option value="0.6">Evento largo / Todo el día</option>
+              </select>
+            </div>
+
+            <div class="bg-gradient-to-br from-balcor-navy to-balcor-blue text-white rounded-2xl p-4 text-center shadow-lg">
+              <p class="text-xs uppercase tracking-wider text-balcor-ice font-semibold">Recomendación</p>
+              <p id="calc-result-bags" class="text-2xl sm:text-3xl font-black mt-0.5">6 bolsas</p>
+              <p id="calc-result-price" class="text-sm text-balcor-ice font-semibold">Estimado: S/ 42.00 (S/ 7.00 c/u)</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-slate-200/70">
+            <p class="text-xs sm:text-sm text-slate-500 text-center sm:text-left">
+              💡 Tip: Incluye hielo adicional para enfriar gaseosas, cervezas o hieleras.
+            </p>
+            <button
+              id="calc-add-btn"
+              type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-balcor-cyan hover:bg-sky-500 text-white font-extrabold shadow-md transition active:scale-95"
+            >
+              Agregar recomendadas al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="mt-10 bg-balcor-deep text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p class="font-bold tracking-wide">BALCOR · Hielo Purificado Cristalino 1.5 KG</p>
+      <p class="text-sky-200/90 text-xs sm:text-sm">Frío que dura, sabor que no se apaga · © 2026</p>
+    </div>
+  </footer>
+
+  <!-- ===================== OVERLAY Y CARRITO LATERAL (DRAWER) ===================== -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-200"></div>
+
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md glass-strong z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+    aria-label="Carrito de compras"
+  >
+    <!-- Header del carrito -->
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+      <h3 class="text-xl font-black text-balcor-deep flex items-center gap-2">
+        🛒 Tu Pedido
+      </h3>
+      <button
+        id="close-cart-btn"
+        type="button"
+        class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition"
+        aria-label="Cerrar carrito"
+      >✕</button>
+    </div>
+
+    <!-- Barra de progreso Delivery Gratis -->
+    <div class="px-5 py-3 bg-balcor-frost border-b border-balcor-cyan/20">
+      <div class="flex items-center justify-between text-xs font-bold text-balcor-navy mb-1.5">
+        <span id="delivery-msg">Te faltan S/ 35.00 para Delivery Gratis 🚚</span>
+        <span id="delivery-pct">0%</span>
+      </div>
+      <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-balcor-cyan/25">
+        <div id="delivery-bar" class="h-full bg-gradient-to-r from-balcor-cyan to-balcor-blue transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Lista de items en el carrito -->
+    <div id="cart-items" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+
+    <!-- Checkout rápido por WhatsApp -->
+    <div class="px-5 py-4 border-t border-slate-200 bg-white/95 space-y-3">
+      <div class="flex items-center justify-between text-sm text-slate-600">
+        <span>Delivery</span>
+        <span id="cart-delivery-cost" class="font-bold text-balcor-navy">S/ 5.00</span>
+      </div>
+      <div class="flex items-center justify-between text-lg font-black text-balcor-deep">
+        <span>Total</span>
+        <span id="cart-total">S/ 0.00</span>
+      </div>
+
+      <form id="checkout-form" class="space-y-2.5 pt-1" novalidate>
+        <input
+          id="cust-name"
+          type="text"
+          placeholder="Tu nombre completo"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-balcor-cyan focus:ring-2 focus:ring-balcor-cyan/30 outline-none text-sm"
+        />
+        <input
+          id="cust-address"
+          type="text"
+          placeholder="Dirección y referencia"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-balcor-cyan focus:ring-2 focus:ring-balcor-cyan/30 outline-none text-sm"
+        />
+        <select
+          id="cust-payment"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-balcor-cyan focus:ring-2 focus:ring-balcor-cyan/30 outline-none text-sm font-medium bg-white"
+        >
+          <option value="Yape">Método de pago: Yape</option>
+          <option value="Plin">Método de pago: Plin</option>
+          <option value="Efectivo">Método de pago: Efectivo</option>
+          <option value="Transferencia">Método de pago: Transferencia</option>
+        </select>
+
+        <p id="form-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-2 rounded-lg"></p>
+
+        <button
+          id="confirm-order-btn"
+          type="submit"
+          class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-lg shadow-emerald-600/20 transition active:scale-95 flex items-center justify-center gap-2"
+        >
+          <span>Confirmar y pedir por WhatsApp</span>
+        </button>
+      </form>
+
+      <!-- Resultado de confirmación -->
+      <div id="order-success" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-center space-y-2">
+        <p class="text-sm font-extrabold text-emerald-800">
+          ¡Pedido <span id="order-code">#BC-0000</span> registrado! ❄️
+        </p>
+        <a
+          id="whatsapp-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition"
+        >
+          Abrir WhatsApp con mi pedido
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast de notificación -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-balcor-deep text-white text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300"
+  ></div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Configuración principal
+      const UNIT_PRICE = 7.00;
+      const FREE_DELIVERY_THRESHOLD = 35.00;
+      const DELIVERY_FEE = 5.00;
+      const STORAGE_KEY = 'balcor_cart_v1';
+      const ORDERS_KEY = 'balcor_orders_v1';
+      const WHATSAPP_NUMBER = '51999999999'; // Reemplazar con el número real de Balcor
+
+      // Catálogo de productos
+      const PRODUCTS = [
+        {
+          id: 'bolsa-15',
+          name: 'Bolsa Balcor 1.5 KG',
+          category: 'individual',
+          price: 7.00,
+          bags: 1,
+          badge: 'Más pedido',
+          desc: 'Hielo purificado cristalino en bolsa de 1.5 KG. Resistente y listo para tus bebidas.',
+          icon: '🧊'
+        },
+        {
+          id: 'pack-reunion',
+          name: 'Pack Reunión (4 bolsas)',
+          category: 'packs',
+          price: 26.00,
+          bags: 4,
+          badge: 'Ahorras S/ 2',
+          desc: 'Ideal para reuniones de hasta 10 personas. 6 KG en total de puro frío Balcor.',
+          icon: '🥳'
+        },
+        {
+          id: 'pack-fiesta',
+          name: 'Pack Fiesta (8 bolsas)',
+          category: 'packs',
+          price: 50.00,
+          bags: 8,
+          badge: 'Delivery Gratis',
+          desc: 'Perfecto para fiestas y parrillas. 12 KG de hielo cristalino con ahorro garantizado.',
+          icon: '🎉'
+        },
+        {
+          id: 'pack-negocio',
+          name: 'Pack Negocio / Evento (15 bolsas)',
+          category: 'negocios',
+          price: 90.00,
+          bags: 15,
+          badge: 'Mayorista',
+          desc: 'Pensado para bares, restaurantes y eventos grandes. 22.5 KG a S/ 6.00 por bolsa.',
+          icon: '🏪'
+        }
+      ];
+
+      // Helpers seguros para localStorage
+      function safeGetStorage(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // Ignorar si el navegador bloquea localStorage
+        }
+      }
+
+      // Estado
+      let cart = safeGetStorage(STORAGE_KEY, {});
+      let currentFilter = 'todos';
+      let toastTimer = null;
+
+      // Formato de moneda
+      function formatMoney(num) {
+        return 'S/ ' + Number(num || 0).toFixed(2);
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2200);
+      }
+
+      // ---------- RENDER DEL CATÁLOGO ----------
+      function renderProducts() {
+        const grid = document.getElementById('products-grid');
+        if (!grid) return;
+
+        const filtered = currentFilter === 'todos'
+          ? PRODUCTS
+          : PRODUCTS.filter(p => p.category === currentFilter);
+
+        grid.innerHTML = filtered.map(product => {
+          const qty = Number(cart[product.id] || 0);
+          return `
+            <article class="glass rounded-3xl p-5 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-balcor-ice to-white border border-balcor-cyan/25 flex items-center justify-center text-2xl shadow-sm">
+                    ${product.icon}
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-balcor-frost text-balcor-navy text-[11px] font-extrabold border border-balcor-cyan/25">
+                    ${product.badge}
+                  </span>
+                </div>
+                <h3 class="text-lg font-black text-balcor-deep leading-snug">${product.name}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${product.desc}</p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-200/70">
+                <div class="flex items-baseline justify-between mb-3">
+                  <span class="text-2xl font-black text-balcor-navy">${formatMoney(product.price)}</span>
+                  <span class="text-xs font-semibold text-slate-500">${product.bags} ${product.bags === 1 ? 'bolsa' : 'bolsas'}</span>
+                </div>
+
+                ${qty === 0 ? `
+                  <button
+                    type="button"
+                    data-action="add"
+                    data-id="${product.id}"
+                    class="w-full py-2.5 rounded-2xl bg-balcor-navy hover:bg-balcor-deep text-white font-bold text-sm shadow transition active:scale-95"
+                  >
+                    Agregar al carrito
+                  </button>
+                ` : `
+                  <div class="flex items-center justify-between bg-balcor-frost rounded-2xl p-1 border border-balcor-cyan/30">
+                    <button
+                      type="button"
+                      data-action="dec"
+                      data-id="${product.id}"
+                      class="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 text-balcor-navy font-black shadow-sm transition"
+                      aria-label="Quitar uno"
+                    >−</button>
+                    <span class="font-black text-balcor-deep text-sm">${qty} en carrito</span>
+                    <button
+                      type="button"
+                      data-action="inc"
+                      data-id="${product.id}"
+                      class="w-9 h-9 rounded-xl bg-balcor-navy hover:bg-balcor-deep text-white font-black shadow-sm transition"
+                      aria-label="Agregar uno"
+                    >+</button>
+                  </div>
+                `}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // ---------- CARRITO ----------
+      function getCartTotals() {
+        let count = 0;
+        let subtotal = 0;
+        PRODUCTS.forEach(p => {
+          const qty = Number(cart[p.id] || 0);
+          if (qty > 0) {
+            count += qty;
+            subtotal += qty * p.price;
+          }
+        });
+        const freeDelivery = subtotal >= FREE_DELIVERY_THRESHOLD;
+        const delivery = subtotal === 0 ? 0 : (freeDelivery ? 0 : DELIVERY_FEE);
+        return { count, subtotal, delivery, total: subtotal + delivery, freeDelivery };
+      }
+
+      function updateCartUI() {
+        safeSetStorage(STORAGE_KEY, cart);
+        const { count, subtotal, delivery, total, freeDelivery } = getCartTotals();
+
+        const badge = document.getElementById('cart-count-badge');
+        if (badge) badge.textContent = String(count);
+
+        const deliveryMsg = document.getElementById('delivery-msg');
+        const deliveryPct = document.getElementById('delivery-pct');
+        const deliveryBar = document.getElementById('delivery-bar');
+        const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
+
+        if (deliveryBar) deliveryBar.style.width = `${pct}%`;
+        if (deliveryPct) deliveryPct.textContent = `${pct}%`;
+        if (deliveryMsg) {
+          if (freeDelivery) {
+            deliveryMsg.textContent = '¡Desbloqueaste Delivery Gratis! 🎉';
+          } else {
+            const missing = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
+            deliveryMsg.textContent = `Te faltan ${formatMoney(missing)} para Delivery Gratis 🚚`;
+          }
+        }
+
+        const deliveryCostEl = document.getElementById('cart-delivery-cost');
+        const totalEl = document.getElementById('cart-total');
+        if (deliveryCostEl) {
+          deliveryCostEl.textContent = subtotal === 0 ? 'S/ 0.00' : (freeDelivery ? 'GRATIS' : formatMoney(delivery));
+          deliveryCostEl.className = freeDelivery ? 'font-extrabold text-emerald-600' : 'font-bold text-balcor-navy';
+        }
+        if (totalEl) totalEl.textContent = formatMoney(total);
+
+        const itemsEl = document.getElementById('cart-items');
+        if (!itemsEl) return;
+
+        const entries = PRODUCTS.filter(p => Number(cart[p.id] || 0) > 0);
+        if (entries.length === 0) {
+          itemsEl.innerHTML = `
+            <div class="text-center py-10 text-slate-500">
+              <p class="text-4xl mb-2">🧊</p>
+              <p class="font-bold text-balcor-navy">Tu carrito está vacío</p>
+              <p class="text-xs mt-1">Agrega bolsas de hielo BALCOR para empezar tu pedido.</p>
+            </div>
+          `;
+          return;
+        }
+
+        itemsEl.innerHTML = entries.map(p => {
+          const qty = Number(cart[p.id] || 0);
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-balcor-deep truncate">${p.name}</p>
+                <p class="text-xs text-slate-500">${formatMoney(p.price)} c/u · Subtotal: <strong class="text-balcor-navy">${formatMoney(p.price * qty)}</strong></p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-action="dec" data-id="${p.id}" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-balcor-navy font-black">−</button>
+                <span class="w-6 text-center text-sm font-black">${qty}</span>
+                <button type="button" data-action="inc" data-id="${p.id}" class="w-8 h-8 rounded-lg bg-balcor-navy hover:bg-balcor-deep text-white font-black">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function changeQty(productId, delta) {
+        const current = Number(cart[productId] || 0);
+        const next = Math.max(0, current + delta);
+        if (next === 0) {
+          delete cart[productId];
+        } else {
+          cart[productId] = next;
+        }
+        renderProducts();
+        updateCartUI();
+      }
+
+      // Abrir / cerrar drawer
+      function openCart() {
+        const drawer = document.getElementById('cart-drawer');
+        const backdrop = document.getElementById('cart-backdrop');
+        if (!drawer || !backdrop) return;
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          drawer.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeCart() {
+        const drawer = document.getElementById('cart-drawer');
+        const backdrop = document.getElementById('cart-backdrop');
+        if (!drawer || !backdrop) return;
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 220);
+      }
+
+      // ---------- CALCULADORA DE EVENTOS ----------
+      function getRecommendedBags() {
+        const guestsInput = document.getElementById('calc-guests');
+        const eventSelect = document.getElementById('calc-event');
+        const guests = Math.max(1, parseInt(guestsInput ? guestsInput.value : '15', 10) || 1);
+        const factor = parseFloat(eventSelect ? eventSelect.value : '0.4') || 0.4;
+        return Math.max(1, Math.ceil(guests * factor));
+      }
+
+      function updateCalculator() {
+        const bags = getRecommendedBags();
+        const bagsEl = document.getElementById('calc-result-bags');
+        const priceEl = document.getElementById('calc-result-price');
+        if (bagsEl) bagsEl.textContent = `${bags} ${bags === 1 ? 'bolsa' : 'bolsas'}`;
+        if (priceEl) priceEl.textContent = `Estimado: ${formatMoney(bags * UNIT_PRICE)} (S/ 7.00 c/u)`;
+      }
+
+      // ---------- LLUVIA DE COPOS AL CONFIRMAR ----------
+      function launchSnowConfetti() {
+        const icons = ['❄️', '🧊', '✨', '💎'];
+        for (let i = 0; i < 24; i++) {
+          const el = document.createElement('span');
+          el.className = 'snow-confetti text-xl';
+          el.textContent = icons[i % icons.length];
+          el.style.left = `${Math.random() * 98}vw`;
+          el.style.animationDuration = `${2 + Math.random() * 1.8}s`;
+          el.style.animationDelay = `${Math.random() * 0.4}s`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 4200);
+        }
+      }
+
+      // ---------- INTERACTIVIDAD 3D DE LA BOLSA ----------
+      function initBagInteractivity() {
+        const stage = document.getElementById('balcor-bag-stage');
+        const bag3d = document.getElementById('balcor-bag-3d');
+        if (!stage || !bag3d) return;
+
+        stage.addEventListener('mousemove', (e) => {
+          const rect = stage.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          bag3d.style.animationPlayState = 'paused';
+          bag3d.style.transform = `translateY(-8px) scale(1.04) rotateY(${x * 18}deg) rotateX(${-y * 14}deg)`;
+        });
+
+        stage.addEventListener('mouseleave', () => {
+          bag3d.style.transform = '';
+          bag3d.style.animationPlayState = 'running';
+        });
+
+        stage.addEventListener('click', () => {
+          bag3d.classList.remove('bag-shake');
+          void bag3d.offsetWidth;
+          bag3d.classList.add('bag-shake');
+
+          const icons = ['❄️', '✨', '💎', '🧊'];
+          for (let i = 0; i < 12; i++) {
+            const el = document.createElement('span');
+            el.className = 'burst-flake text-lg';
+            el.textContent = icons[i % icons.length];
+            const angle = (Math.PI * 2 * i) / 12;
+            const dist = 85 + Math.random() * 60;
+            el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+            el.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+            el.style.setProperty('--rot', `${(Math.random() - 0.5) * 240}deg`);
+            stage.appendChild(el);
+            setTimeout(() => el.remove(), 900);
+          }
+
+          setTimeout(() => bag3d.classList.remove('bag-shake'), 600);
+        });
+      }
+
+      // ---------- INICIALIZACIÓN SEGURA ----------
+      document.addEventListener('DOMContentLoaded', () => {
+        renderProducts();
+        updateCartUI();
+        updateCalculator();
+        initBagInteractivity();
+
+        // Delegación de clics para catálogo y carrito
+        const productsGrid = document.getElementById('products-grid');
+        if (productsGrid) {
+          productsGrid.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const id = btn.getAttribute('data-id');
+            const action = btn.getAttribute('data-action');
+            if (!id) return;
+            if (action === 'add' || action === 'inc') {
+              changeQty(id, 1);
+              showToast('Agregado al carrito 🧊');
+            } else if (action === 'dec') {
+              changeQty(id, -1);
+            }
+          });
+        }
+
+        const cartItemsEl = document.getElementById('cart-items');
+        if (cartItemsEl) {
+          cartItemsEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const id = btn.getAttribute('data-id');
+            const action = btn.getAttribute('data-action');
+            if (!id) return;
+            changeQty(id, action === 'inc' ? 1 : -1);
+          });
+        }
+
+        // Filtros
+        const filterBar = document.getElementById('filter-bar');
+        if (filterBar) {
+          filterBar.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-filter]');
+            if (!btn) return;
+            currentFilter = btn.getAttribute('data-filter') || 'todos';
+            filterBar.querySelectorAll('button[data-filter]').forEach(b => {
+              const isActive = b === btn;
+              b.className = isActive
+                ? 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-balcor-navy text-white shadow transition'
+                : 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-balcor-navy hover:bg-balcor-frost border border-balcor-cyan/30 transition';
+            });
+            renderProducts();
+          });
+        }
+
+        // Drawer abrir/cerrar
+        const openBtn = document.getElementById('open-cart-btn');
+        const closeBtn = document.getElementById('close-cart-btn');
+        const backdrop = document.getElementById('cart-backdrop');
+        if (openBtn) openBtn.addEventListener('click', openCart);
+        if (closeBtn) closeBtn.addEventListener('click', closeCart);
+        if (backdrop) backdrop.addEventListener('click', closeCart);
+
+        // Calculadora
+        const calcGuests = document.getElementById('calc-guests');
+        const calcEvent = document.getElementById('calc-event');
+        const calcAddBtn = document.getElementById('calc-add-btn');
+        if (calcGuests) calcGuests.addEventListener('input', updateCalculator);
+        if (calcEvent) calcEvent.addEventListener('change', updateCalculator);
+        if (calcAddBtn) {
+          calcAddBtn.addEventListener('click', () => {
+            const bags = getRecommendedBags();
+            changeQty('bolsa-15', bags);
+            showToast(`Se agregaron ${bags} bolsas al carrito ❄️`);
+            openCart();
+          });
+        }
+
+        // Checkout y WhatsApp
+        const form = document.getElementById('checkout-form');
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const errorEl = document.getElementById('form-error');
+            const successEl = document.getElementById('order-success');
+            const nameEl = document.getElementById('cust-name');
+            const addressEl = document.getElementById('cust-address');
+            const paymentEl = document.getElementById('cust-payment');
+
+            const { count, subtotal, delivery, total, freeDelivery } = getCartTotals();
+            const name = nameEl ? nameEl.value.trim() : '';
+            const address = addressEl ? addressEl.value.trim() : '';
+            const payment = paymentEl ? paymentEl.value : 'Yape';
+
+            if (count === 0) {
+              if (errorEl) {
+                errorEl.textContent = 'Agrega al menos un producto al carrito antes de confirmar.';
+                errorEl.classList.remove('hidden');
+              }
+              return;
+            }
+            if (!name || !address) {
+              if (errorEl) {
+                errorEl.textContent = 'Por favor completa tu nombre y dirección de entrega.';
+                errorEl.classList.remove('hidden');
+              }
+              return;
+            }
+            if (errorEl) errorEl.classList.add('hidden');
+
+            const code = '#BC-' + Math.floor(1000 + Math.random() * 9000);
+            const lines = PRODUCTS
+              .filter(p => Number(cart[p.id] || 0) > 0)
+              .map(p => `- ${cart[p.id]}x ${p.name} (${formatMoney(cart[p.id] * p.price)})`)
+              .join('\n');
+
+            const message =
+              `Hola BALCOR! Quiero confirmar mi pedido ${code}:\n` +
+              `${lines}\n` +
+              `Subtotal: ${formatMoney(subtotal)}\n` +
+              `Delivery: ${freeDelivery ? 'GRATIS' : formatMoney(delivery)}\n` +
+              `Total: ${formatMoney(total)}\n\n` +
+              `Nombre: ${name}\n` +
+              `Dirección: ${address}\n` +
+              `Pago: ${payment}`;
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+            // Guardar en localStorage de forma segura
+            const orders = safeGetStorage(ORDERS_KEY, []);
+            orders.unshift({ code, name, address, payment, total, date: new Date().toISOString() });
+            safeSetStorage(ORDERS_KEY, orders.slice(0, 50));
+
+            const codeEl = document.getElementById('order-code');
+            const waLink = document.getElementById('whatsapp-link');
+            if (codeEl) codeEl.textContent = code;
+            if (waLink) waLink.href = waUrl;
+            if (successEl) successEl.classList.remove('hidden');
+
+            launchSnowConfetti();
+            showToast(`Pedido ${code} listo para enviar por WhatsApp 🎉`);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
